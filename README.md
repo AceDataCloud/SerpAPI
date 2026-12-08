@@ -61,6 +61,10 @@ Explore the supported endpoints and integration guides for Search Engine.
 | ---- | ---- | ------------ |
 | [Google SERP API](https://platform.acedata.cloud/documents/serp-google?utm_source=github&utm_medium=referral&utm_campaign=evergreen) | `/serp/google` | [Google SERP API Integration Guide](https://platform.acedata.cloud/documents/serp-google-integration?utm_source=github&utm_medium=referral&utm_campaign=evergreen) |
 
+## Resolve result links
+
+`resolve_links` is an optional boolean, default `false`. Add `"resolve_links": true` to the request body when you need destination webpage URLs instead of Google redirect URLs in result `link` fields. The API resolves links in parallel, waiting at most **2 seconds per page**; timed-out or unresolvable entries retain their original links.
+
 ## Troubleshooting
 
 - For authentication errors, open [Manage Keys](https://platform.acedata.cloud/console/credentials?lang=en&utm_source=github&utm_medium=referral&utm_campaign=evergreen) to check the key’s allowed APIs, expiration and usage limit.

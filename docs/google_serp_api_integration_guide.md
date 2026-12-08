@@ -6,19 +6,13 @@ This article will provide a detailed introduction to the Google SERP API, which 
 
 This document will introduce the integration instructions for the Google SERP API.
 
-## Application Process
+## Get an API key
 
-To use the Google SERP API, you need to first apply for the corresponding service on the [Google SERP API](https://platform.acedata.cloud/documents/44c86226-8eaa-49bf-85f3-1fae8d2e23f1) page. After entering the page, click the "Acquire" button, as shown in the image:
-
-![](https://cdn.acedata.cloud/q6ytrc.png)
-
-If you are not logged in or registered, you will be automatically redirected to the login page inviting you to register and log in. After logging in or registering, you will be automatically returned to the current page.
-
-During the first application, there will be a free quota provided, allowing you to use the API for free.
+Copy your General Application key using the [illustrated key steps](../README.md#get-an-api-key); a separate service key is not required. See the [Google SERP reference](https://platform.acedata.cloud/documents/serp-google?lang=en), [detailed key guide](https://platform.acedata.cloud/documents/platform-credential-create?lang=en) and [current pricing](https://platform.acedata.cloud/services/serp?lang=en&tab=pricing).
 
 ## Basic Usage
 
-First, understand the basic usage method, which is to input the type of search resource and keywords to obtain search results. You only need to simply pass the `query` field and specify the corresponding model.
+Send `POST https://api.acedata.cloud/serp/google` with the required `query` field. The optional `type` selects the search resource; no `model` field is needed.
 
 For example, to find information about "apple inc," we can fill in the corresponding content on the interface, as shown in the image:
 
@@ -27,7 +21,7 @@ For example, to find information about "apple inc," we can fill in the correspon
 Here, we have set the Request Headers, including:
 
 - `accept`: the format of the response result you want to receive, filled in as `application/json`, which is in JSON format.
-- `authorization`: the key to call the API, which can be selected directly after application.
+- `authorization`: your General Application API key, preceded by `Bearer `.
 
 Additionally, the Request Body is set, including:
 
@@ -38,6 +32,7 @@ Additionally, the Request Body is set, including:
 - `range`: the time range for the search results, with the default being unlimited.
 - `number`: the page size of the search results, with the default being 10.
 - `page`: the page number of the search results, with the default being 1.
+- `resolve_links`: an optional boolean, default `false`. Add `"resolve_links": true` to resolve Google redirect URLs in result `link` fields to destination webpage URLs. The API resolves links in parallel, waiting at most **2 seconds per page**; timed-out or unresolvable entries retain their original links.
 
 After selection, you can find that the corresponding code is also generated on the right side, as shown in the image:
 
